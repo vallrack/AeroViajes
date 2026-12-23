@@ -1315,6 +1315,58 @@ button, input, select, textarea {
   background: var(--whatsapp-dark);
 }
 
+.payment-checklist {
+  background: #f1f3fb;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 0.78rem;
+  color: var(--text-main);
+}
+
+.payment-checklist-title {
+  margin-bottom: 6px;
+  color: var(--indigo-dark);
+}
+
+.payment-checklist ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--text-muted);
+}
+
+.btn-pay-online {
+  background: var(--indigo);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.btn-pay-online:hover {
+  background: var(--indigo-dark);
+}
+
+.payment-ref-box {
+  background: #f3f5fb;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 0.85rem;
+  color: var(--indigo-dark);
+}
+
 .btn-clear-cart {
   background: transparent;
   border: 1px solid var(--border);

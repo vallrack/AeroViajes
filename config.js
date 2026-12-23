@@ -7,9 +7,16 @@ const APP_CONFIG = {
   brandName: "AeroViajes",
   brandSubtitle: "COLOMBIA",
 
+  // Razón social o nombre comercial de tu agencia que aparece en la pasarela de pago
+  merchantName: "AeroViajes Colombia",
+
   // IMPORTANTE: Reemplaza este número con tu WhatsApp real.
   // Formato: código de país + número, sin signos '+' ni espacios (ej: "573001234567")
   whatsappNumber: "573000000000",
+
+  // Link de pago de tu propia pasarela (ej. Bold, Wompi, PayU)
+  // Reemplázalo por el enlace de tu comercio cuando esté listo.
+  paymentUrl: "",
 
   // Moneda principal
   currency: "COP",

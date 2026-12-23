@@ -399,12 +399,27 @@
         <textarea id="clientNotes" rows="2" placeholder="Notas adicionales (ej. equipaje extra, horario preferido)"></textarea>
       </div>
 
+      <div class="payment-checklist">
+        <p class="payment-checklist-title">
+          Vas a pagar a <strong id="merchantNameLabel">AeroViajes Colombia</strong>. Confirma que el método de pago que elijas:
+        </p>
+        <ul>
+          <li>💸 Tenga dinero disponible.</li>
+          <li>✅ No esté bloqueado ni restringido.</li>
+          <li>🛍️ Esté habilitado para compras internacionales si tu tarjeta no es Colombiana.</li>
+          <li>👌 Tenga topes que le permitan pagar el valor de tu compra.</li>
+        </ul>
+      </div>
+
       <div class="cart-summary-row">
         <span>Total estimado</span>
         <strong id="cartTotalAmount">COP $0</strong>
       </div>
 
       <div class="cart-actions">
+        <button type="button" class="btn-pay-online" id="payOnlineBtn">
+          <span>💳</span> Pagar en línea
+        </button>
         <button type="button" class="btn-whatsapp" id="checkoutWhatsappBtn">
           <span>💬</span> Reservar por WhatsApp
         </button>
@@ -441,6 +456,26 @@
         </div>
         <button type="button" class="btn-add-cart" id="confirmSeatsBtn" style="width:auto;margin-top:0;padding:10px 18px;">
           Confirmar y agregar al carrito
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAYMENT STATUS MODAL -->
+  <div class="modal-backdrop hidden" id="paymentModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Pago y verificación</h3>
+        <button type="button" class="cart-close-btn" id="closePaymentModal" aria-label="Cerrar">✕</button>
+      </div>
+      <p class="modal-desc" id="paymentModalDesc"></p>
+      <div class="payment-ref-box" id="paymentRefBox"></div>
+      <div class="modal-actions">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-pay-online hidden" id="paymentDirectLink" style="flex:1;">
+          Ir a la pasarela de pago
+        </a>
+        <button type="button" class="btn-whatsapp" id="notifyPaymentWaBtn" style="flex:1;">
+          Notificar pago por WhatsApp
         </button>
       </div>
     </div>

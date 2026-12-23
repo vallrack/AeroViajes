@@ -65,6 +65,7 @@
   const cartItemCountLabel = document.getElementById("cartItemCountLabel");
   const cartTotalAmount = document.getElementById("cartTotalAmount");
   const clearCartBtn = document.getElementById("clearCartBtn");
+  const payOnlineBtn = document.getElementById("payOnlineBtn");
   const checkoutWhatsappBtn = document.getElementById("checkoutWhatsappBtn");
 
   const clientNameInput = document.getElementById("clientName");
@@ -73,6 +74,12 @@
   const clientNotesInput = document.getElementById("clientNotes");
 
   const toastEl = document.getElementById("toast");
+  const paymentModal = document.getElementById("paymentModal");
+  const closePaymentModal = document.getElementById("closePaymentModal");
+  const paymentModalDesc = document.getElementById("paymentModalDesc");
+  const paymentRefBox = document.getElementById("paymentRefBox");
+  const paymentDirectLink = document.getElementById("paymentDirectLink");
+  const notifyPaymentWaBtn = document.getElementById("notifyPaymentWaBtn");
   const waModal = document.getElementById("waModal");
   const closeWaModal = document.getElementById("closeWaModal");
   const waMessagePreview = document.getElementById("waMessagePreview");
@@ -87,6 +94,8 @@
     document.getElementById("footerBrandHeading").textContent = APP_CONFIG.brandName;
     document.getElementById("currencyCode").textContent = APP_CONFIG.currency;
     document.getElementById("promoBrandMini").textContent = `CYBER ${APP_CONFIG.brandName.toUpperCase()}`;
+    document.getElementById("merchantNameLabel").textContent =
+      APP_CONFIG.merchantName || `${APP_CONFIG.brandName} ${APP_CONFIG.brandSubtitle}`;
     document.getElementById("footerCopyright").textContent =
       `© ${new Date().getFullYear()} ${APP_CONFIG.brandName} ${APP_CONFIG.brandSubtitle} · Todos los derechos reservados.`;
     document.title = `${APP_CONFIG.brandName} ${APP_CONFIG.brandSubtitle} | Vuelos, Paquetes y Reservas`;
@@ -831,6 +840,53 @@
     saveCart();
     renderCart();
     showToast("Carrito vaciado.");
+  });
+
+  payOnlineBtn.addEventListener("click", () => {
+    if (state.cart.length === 0) {
+      showToast("Agrega al menos un vuelo o servicio al carrito.");
+      return;
+    }
+    if (!clientNameInput.value.trim()) {
+      clientNameInput.focus();
+      showToast("Por favor ingresa tu nombre completo antes de pagar.");
+      return;
+    }
+
+    const total = state.cart.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
+    const refCode = `${APP_CONFIG.reservationPrefix}-${Math.floor(100000 + Math.random() * 900000)}`;
+    const merchant = APP_CONFIG.merchantName || APP_CONFIG.brandName;
+    const payUrl = (APP_CONFIG.paymentUrl || "").trim();
+
+    paymentRefBox.innerHTML = `
+      <div><strong>Comercio:</strong> ${merchant}</div>
+      <div><strong>Referencia:</strong> ${refCode}</div>
+      <div><strong>Cliente:</strong> ${clientNameInput.value.trim()}</div>
+      <div><strong>Total a pagar:</strong> ${formatCOP(total)}</div>
+    `;
+
+    if (payUrl) {
+      paymentModalDesc.textContent =
+        "Se abrirá la pasarela de pago de nuestra agencia. Una vez verificado el pago, te notificaremos la confirmación por WhatsApp o correo.";
+      paymentDirectLink.href = payUrl;
+      paymentDirectLink.classList.remove("hidden");
+      window.open(payUrl, "_blank", "noopener,noreferrer");
+    } else {
+      paymentModalDesc.textContent =
+        "Aún no has configurado `paymentUrl` en config.js. Agrega el enlace de pago de tu comercio para habilitar el cobro directo, o notifica la solicitud por WhatsApp.";
+      paymentDirectLink.classList.add("hidden");
+    }
+
+    paymentModal.classList.remove("hidden");
+  });
+
+  closePaymentModal.addEventListener("click", () => {
+    paymentModal.classList.add("hidden");
+  });
+
+  notifyPaymentWaBtn.addEventListener("click", () => {
+    paymentModal.classList.add("hidden");
+    handleWhatsappCheckout();
   });
 
   checkoutWhatsappBtn.addEventListener("click", handleWhatsappCheckout);
