@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AeroViajes Colombia | Vuelos, Paquetes y Reservas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- TOP NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <div class="nav-left">
+        <a href="#" class="brand" aria-label="Inicio">
+          <svg class="brand-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 10L26 6L20 14L4 10Z" fill="#E8114B" />
+            <path d="M8 18L30 14L24 22L8 18Z" fill="#FF4D79" />
+            <path d="M12 26L32 22L26 30L12 26Z" fill="#FFFFFF" />
+          </svg>
+          <div class="brand-text">
+            <span class="brand-name" id="brandNameNav">AeroViajes</span>
+            <span class="brand-sub" id="brandSubNav">COLOMBIA</span>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a href="#destinos" class="nav-link">Descubre <span class="chevron">▾</span></a>
+          <a href="#resultados" class="nav-link" id="navMyTrips">Mis viajes <span class="chevron">▾</span></a>
+          <a href="#footer" class="nav-link">Centro de ayuda</a>
+        </nav>
+      </div>
+
+      <div class="nav-right">
+        <a href="#resultados" class="nav-util hide-sm">Estado de vuelo</a>
+        <a href="#destinos" class="nav-util hide-md">Club Millas ↗</a>
+
+        <div class="currency-pill hide-sm" title="Moneda">
+          <span class="flag-co" aria-hidden="true"></span>
+          <span id="currencyCode">COP</span>
+        </div>
+
+        <button class="cart-nav-btn" id="openCartBtn" type="button" aria-label="Abrir carrito de compras">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="hide-sm">Carrito</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+
+        <button class="login-btn hide-sm" id="btnQuickWhatsapp" type="button">Reservar</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO + SEARCH -->
+  <section class="hero">
+    <div class="hero-pattern" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <!-- Service Tabs -->
+      <div class="service-tabs" role="tablist" aria-label="Servicios de viaje">
+        <button class="service-tab" type="button" data-tab="arma">Arma tu viaje</button>
+        <button class="service-tab active" type="button" data-tab="vuelos">Vuelos</button>
+        <button class="service-tab" type="button" data-tab="paquetes">Paquetes</button>
+        <button class="service-tab" type="button" data-tab="alojamientos">Alojamientos</button>
+        <button class="service-tab" type="button" data-tab="carros">Carros</button>
+        <button class="service-tab" type="button" data-tab="asistencia">Asistencia en viaje</button>
+        <button class="service-tab hide-md" type="button" data-tab="upgrade">Upgrade</button>
+        <button class="service-tab hide-md" type="button" data-tab="esim">eSIM</button>
+      </div>
+
+      <!-- Search Card -->
+      <form class="search-card" id="flightSearchForm">
+        <div class="search-card-header">
+          <h1 class="search-title">¿A dónde quieres ir?</h1>
+          <div class="trip-types">
+            <button type="button" class="trip-pill active" data-trip="roundtrip">✓ Ida y vuelta</button>
+            <button type="button" class="trip-pill" data-trip="oneway">Solo ida</button>
+            <button type="button" class="trip-pill" data-trip="multicity">Multidestino</button>
+            <button type="button" class="collapse-btn" id="toggleAdvancedBtn" title="Más opciones" aria-expanded="true">⌄</button>
+          </div>
+        </div>
+
+        <div class="search-row-main">
+          <div class="route-box">
+            <div class="field-group">
+              <label for="originSelect">Desde</label>
+              <select id="originSelect" required></select>
+            </div>
+
+            <button type="button" class="swap-btn" id="swapRoutesBtn" title="Intercambiar origen y destino" aria-label="Intercambiar origen y destino">
+              ⇄
+            </button>
+
+            <div class="field-group">
+              <label for="destinationSelect">Hacia</label>
+              <select id="destinationSelect" required></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="search-row-details" id="searchDetailsRow">
+          <div class="detail-field">
+            <label for="departDate">Fecha de ida</label>
+            <input type="date" id="departDate" required />
+          </div>
+
+          <div class="detail-field" id="returnDateGroup">
+            <label for="returnDate">Fecha de regreso</label>
+            <input type="date" id="returnDate" />
+          </div>
+
+          <div class="detail-field">
+            <label for="passengersSelect">Pasajeros</label>
+            <select id="passengersSelect">
+              <option value="1">1 Adulto</option>
+              <option value="2">2 Adultos</option>
+              <option value="3">3 Adultos</option>
+              <option value="4">4 Adultos</option>
+              <option value="2-1">2 Adultos, 1 Niño</option>
+            </select>
+          </div>
+
+          <div class="detail-field">
+            <label for="cabinSelect">Cabina</label>
+            <select id="cabinSelect">
+              <option value="Economy">Economy</option>
+              <option value="Premium Economy">Premium Economy</option>
+              <option value="Business">Business</option>
+            </select>
+          </div>
+
+          <button type="submit" class="search-submit-btn">
+            Buscar vuelos
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FEATURED PROMO BANNER -->
+  <section class="container promo-wrapper">
+    <div class="promo-card">
+      <div class="promo-left">
+        <span class="promo-badge">¡CYBER OFERTAS!</span>
+        <h2>Vuelos por Colombia desde 93.500 COP ✈️</h2>
+        <p>
+          Colombia te espera. Aprovecha vuelos nacionales desde 93.500 COP, agrégalos a tu carrito y confirma tu reserva directamente por WhatsApp.
+        </p>
+        <a href="#destinos" class="promo-cta">Ver vuelos en oferta →</a>
+      </div>
+      <div class="promo-right">
+        <div class="promo-visual">
+          <div class="promo-visual-photo"></div>
+          <div class="promo-visual-overlay">
+            <span class="promo-brand-mini" id="promoBrandMini">CYBER AEROVIAJES</span>
+            <span class="promo-sub">Con hasta</span>
+            <strong class="promo-pct">42% <span>dcto.</span></strong>
+            <span class="promo-pill">Reserva fácil por WhatsApp</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DYNAMIC FLIGHT SEARCH RESULTS -->
+  <section class="container results-section hidden" id="resultados">
+    <div class="section-header-row">
+      <div>
+        <h2 class="section-title" id="resultsHeading">Vuelos disponibles</h2>
+        <p class="section-subtitle" id="resultsSubheading">Selecciona tu tarifa, elige tus asientos y agrégalos al carrito</p>
+      </div>
+      <button type="button" class="btn-outline" id="closeResultsBtn">Ocultar resultados</button>
+    </div>
+    <div class="results-filters" id="resultsFilters">
+      <div class="filter-group">
+        <span class="filter-label">Escalas:</span>
+        <button type="button" class="filter-pill active" data-stop-filter="all">Todos</button>
+        <button type="button" class="filter-pill" data-stop-filter="direct">Directo</button>
+        <button type="button" class="filter-pill" data-stop-filter="stops">Con escalas</button>
+      </div>
+      <div class="filter-group">
+        <label for="sortFlightsSelect" class="filter-label">Ordenar por:</label>
+        <select id="sortFlightsSelect" class="filter-select">
+          <option value="price-asc">Menor precio</option>
+          <option value="price-desc">Mayor precio</option>
+          <option value="time-asc">Salida más temprana</option>
+        </select>
+      </div>
+    </div>
+    <div class="flight-results-list" id="flightResultsList"></div>
+  </section>
+
+  <!-- QUICK SERVICES ROW -->
+  <section class="container quick-services">
+    <button type="button" class="quick-card" data-extra="eSIM Internacional 5GB" data-price="65000">
+      <span class="quick-icon">📱</span>
+      <span class="quick-label">eSIM</span>
+      <span class="quick-arrow">›</span>
+    </button>
+    <button type="button" class="quick-card" data-extra="Traslado Aeropuerto - Hotel" data-price="55000">
+      <span class="quick-icon">🚐</span>
+      <span class="quick-label">Traslados</span>
+      <span class="quick-arrow">›</span>
+    </button>
+    <button type="button" class="quick-card" data-extra="Tour y Actividades en destino" data-price="120000">
+      <span class="quick-icon">🎟️</span>
+      <span class="quick-label">Actividades</span>
+      <span class="quick-arrow">›</span>
+    </button>
+    <button type="button" class="quick-card" id="quickMilesBtn">
+      <span class="quick-icon">✨</span>
+      <span class="quick-label">Canje de millas</span>
+      <span class="quick-arrow">›</span>
+    </button>
+  </section>
+
+  <!-- DISCOVER YOUR NEXT TRIP -->
+  <section class="container destinations-section" id="destinos">
+    <div class="dest-header">
+      <div>
+        <h2 class="section-title">Descubre tu próximo viaje</h2>
+        <div class="origin-filter-row">
+          <span>Ofertas de vuelo desde</span>
+          <select id="dealsOriginSelect" class="inline-select">
+            <option value="BOG">Bogotá</option>
+            <option value="MDE">Medellín</option>
+            <option value="CTG">Cartagena</option>
+            <option value="CLO">Cali</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="miles-toggle">
+        <input type="checkbox" id="milesToggle" />
+        <span class="toggle-slider"></span>
+        <span>Ver ofertas en millas</span>
+      </label>
+    </div>
+
+    <div class="category-pills" id="categoryPills">
+      <button type="button" class="cat-pill active" data-cat="en-oferta">En oferta</button>
+      <button type="button" class="cat-pill" data-cat="destinos-playeros">Destinos playeros</button>
+      <button type="button" class="cat-pill" data-cat="aventuras-urbanas">Aventuras urbanas</button>
+      <button type="button" class="cat-pill" data-cat="vida-nocturna">Vida nocturna</button>
+      <button type="button" class="cat-pill" data-cat="retiros-naturales">Retiros naturales</button>
+      <button type="button" class="cat-pill" data-cat="joyas-colombianas">Joyas colombianas</button>
+    </div>
+
+    <div class="destinations-grid" id="destinationsGrid"></div>
+
+    <div class="dest-links">
+      <a href="#flightSearchForm">¿Todavía no encuentras la oferta a tu destino? Busca aquí</a>
+      <a href="#footer">Conocer los términos y condiciones de vuelos recomendados.</a>
+    </div>
+  </section>
+
+  <!-- ACCOMMODATIONS -->
+  <section class="container lodging-section">
+    <h2 class="section-title">Reserva tu alojamiento</h2>
+    <div class="lodging-grid" id="lodgingGrid"></div>
+  </section>
+
+  <!-- DON'T MISS IT -->
+  <section class="container highlights-section">
+    <h2 class="section-title">¡No te lo pierdas!</h2>
+    <div class="highlights-grid">
+      <article class="highlight-card">
+        <div class="highlight-media" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80');">
+          <div class="highlight-overlay">
+            <span>🏖️</span>
+            <h3>Paquetes</h3>
+            <p>Ahorra comprando tu vuelo + hotel</p>
+          </div>
+        </div>
+        <div class="highlight-body">
+          <h4>Arma tu paquete ideal: Vuelo + Hotel ✨</h4>
+          <p>Cotiza y agrega tu paquete al carrito para enviarlo por WhatsApp.</p>
+        </div>
+      </article>
+
+      <article class="highlight-card">
+        <div class="highlight-media" style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80');">
+          <div class="highlight-overlay">
+            <span>🏨</span>
+            <h3>Alojamientos</h3>
+            <p>desde <strong>15%</strong> dcto.</p>
+          </div>
+        </div>
+        <div class="highlight-body">
+          <h4>¿Ya tienes el pasaje? ✈️</h4>
+          <p>Reserva tu alojamiento en el único lugar donde acumulas beneficios.</p>
+        </div>
+      </article>
+
+      <article class="highlight-card">
+        <div class="highlight-media" style="background-image: url('https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=600&q=80');">
+          <div class="highlight-overlay">
+            <span>🛡️</span>
+            <h3>Asistencia en Viaje</h3>
+            <p>Disfruta tranquilo de tu destino viajando asegurado</p>
+          </div>
+        </div>
+        <div class="highlight-body">
+          <h4>¿Ya aseguraste tu viaje? 🧐</h4>
+          <p>Agrega asistencia médica y cobertura de equipaje a tu carrito.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="container footer-grid">
+      <div>
+        <h4 id="footerBrandHeading">AeroViajes</h4>
+        <ul>
+          <li><a href="#">Inicio</a></li>
+          <li><a href="#destinos">Destinos</a></li>
+          <li><a href="#flightSearchForm">Prepara tu viaje</a></li>
+          <li><a href="#resultados">Estado de vuelo</a></li>
+          <li><a href="#destinos">Ofertas Cyber</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Información legal</h4>
+        <ul>
+          <li><a href="#">Condiciones de contrato de transporte</a></li>
+          <li><a href="#">Cargos por servicio</a></li>
+          <li><a href="#">Políticas de privacidad y seguridad</a></li>
+          <li><a href="#">Términos y condiciones generales</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Portales asociados</h4>
+        <ul>
+          <li><a href="#">Club de Millas</a></li>
+          <li><a href="#">Paquetes, hoteles y más</a></li>
+          <li><a href="#">Viajes Corporativos</a></li>
+          <li><a href="#">Asistencia en viaje</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacta con nosotros</h4>
+        <div class="social-row">
+          <span class="social-dot" style="background:#3b5998">F</span>
+          <span class="social-dot" style="background:#1da1f2">T</span>
+          <span class="social-dot" style="background:#cc0000">Y</span>
+          <span class="social-dot" style="background:#e1306c">I</span>
+        </div>
+        <p class="footer-note">Atención y confirmación directa vía WhatsApp.</p>
+      </div>
+      <div>
+        <h4>Reserva rápida</h4>
+        <button type="button" class="footer-wa-btn" id="footerOpenCartBtn">
+          Abrir carrito de compras
+        </button>
+        <div class="footer-brand-lockup">
+          <strong id="brandNameFooter">AeroViajes</strong>
+          <span id="brandSubFooter">COLOMBIA</span>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p id="footerCopyright">© 2026 AeroViajes Colombia · Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- FLOATING MOBILE CART BUTTON -->
+  <button class="floating-cart-btn" id="floatingCartBtn" type="button" aria-label="Ver carrito">
+    🛒 <span id="floatingCartCount">0</span>
+  </button>
+
+  <!-- SHOPPING CART DRAWER -->
+  <div class="cart-backdrop hidden" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de compras">
+    <div class="cart-header">
+      <div>
+        <h3>Tu Carrito de Vuelos</h3>
+        <span class="cart-subtitle" id="cartItemCountLabel">0 artículos seleccionados</span>
+      </div>
+      <button type="button" class="cart-close-btn" id="closeCartBtn" aria-label="Cerrar carrito">✕</button>
+    </div>
+
+    <div class="cart-body" id="cartItemsContainer"></div>
+
+    <div class="cart-footer">
+      <div class="passenger-form">
+        <h4>Datos para tu reserva</h4>
+        <input type="text" id="clientName" placeholder="Nombre completo *" required />
+        <div class="passenger-form-row">
+          <input type="tel" id="clientPhone" placeholder="Tu celular / WhatsApp" />
+          <input type="email" id="clientEmail" placeholder="Correo (opcional)" />
+        </div>
+        <textarea id="clientNotes" rows="2" placeholder="Notas adicionales (ej. equipaje extra, horario preferido)"></textarea>
+      </div>
+
+      <div class="cart-summary-row">
+        <span>Total estimado</span>
+        <strong id="cartTotalAmount">COP $0</strong>
+      </div>
+
+      <div class="cart-actions">
+        <button type="button" class="btn-whatsapp" id="checkoutWhatsappBtn">
+          <span>💬</span> Reservar por WhatsApp
+        </button>
+        <button type="button" class="btn-clear-cart" id="clearCartBtn">Vaciar carrito</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TOAST -->
+  <div class="toast hidden" id="toast"></div>
+
+  <!-- SEAT SELECTOR MODAL -->
+  <div class="modal-backdrop hidden" id="seatModal">
+    <div class="modal-card seat-modal-card">
+      <div class="modal-header">
+        <div>
+          <h3>Selecciona tus asientos</h3>
+          <p class="modal-desc" id="seatModalSubtitle">Elige hasta 1 asiento</p>
+        </div>
+        <button type="button" class="cart-close-btn" id="closeSeatModal" aria-label="Cerrar selector de asientos">✕</button>
+      </div>
+      <div class="seat-legend">
+        <span><i class="seat-dot available"></i> Disponible</span>
+        <span><i class="seat-dot selected"></i> Seleccionado</span>
+        <span><i class="seat-dot occupied"></i> Ocupado</span>
+      </div>
+      <div class="cabin-wrapper">
+        <div class="cabin-nose">Frente del avión</div>
+        <div class="seat-map" id="seatMap"></div>
+      </div>
+      <div class="seat-modal-footer">
+        <div class="seat-selection-summary">
+          Asientos: <strong id="selectedSeatsLabel">Ninguno</strong>
+        </div>
+        <button type="button" class="btn-add-cart" id="confirmSeatsBtn" style="width:auto;margin-top:0;padding:10px 18px;">
+          Confirmar y agregar al carrito
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHATSAPP PREVIEW / FALLBACK MODAL -->
+  <div class="modal-backdrop hidden" id="waModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Solicitud lista para WhatsApp</h3>
+        <button type="button" class="cart-close-btn" id="closeWaModal">✕</button>
+      </div>
+      <p class="modal-desc" id="waModalDesc">
+        Se ha abierto WhatsApp con el detalle de tu reserva. Si no se abrió automáticamente, usa el botón o copia el mensaje:
+      </p>
+      <pre class="wa-preview" id="waMessagePreview"></pre>
+      <div class="modal-actions">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-whatsapp" id="waDirectLink">Abrir WhatsApp</a>
+        <button type="button" class="btn-outline" id="copyWaMsgBtn">Copiar mensaje</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
