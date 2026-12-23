@@ -57,6 +57,7 @@
   const openCartBtn = document.getElementById("openCartBtn");
   const floatingCartBtn = document.getElementById("floatingCartBtn");
   const footerOpenCartBtn = document.getElementById("footerOpenCartBtn");
+  const supportOpenCartBtn = document.getElementById("supportOpenCartBtn");
   const btnQuickWhatsapp = document.getElementById("btnQuickWhatsapp");
   const closeCartBtn = document.getElementById("closeCartBtn");
   const cartItemsContainer = document.getElementById("cartItemsContainer");
@@ -827,8 +828,8 @@
     }
   });
 
-  [openCartBtn, floatingCartBtn, footerOpenCartBtn, btnQuickWhatsapp].forEach((btn) => {
-    btn.addEventListener("click", openCart);
+  [openCartBtn, floatingCartBtn, footerOpenCartBtn, supportOpenCartBtn, btnQuickWhatsapp].forEach((btn) => {
+    if (btn) btn.addEventListener("click", openCart);
   });
 
   [closeCartBtn, cartBackdrop].forEach((el) => {

@@ -28,6 +28,25 @@ body {
   background: var(--bg-page);
   color: var(--text-main);
   line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* TOP TRUST BAR */
+.top-trust-bar {
+  background: #0a0036;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.76rem;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.top-trust-inner {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 a {
@@ -245,8 +264,9 @@ button, input, select, textarea {
 .search-card {
   background: #fff;
   border-radius: var(--radius-lg);
-  padding: 24px 28px;
-  box-shadow: var(--shadow-md);
+  padding: 26px 30px;
+  box-shadow: 0 20px 50px rgba(16, 0, 79, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.65);
 }
 
 .search-card-header {
@@ -368,23 +388,75 @@ button, input, select, textarea {
   display: flex;
   flex-direction: column;
   gap: 3px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.detail-field:focus-within {
+  border-color: var(--indigo);
+  box-shadow: 0 0 0 3px rgba(27, 0, 136, 0.09);
 }
 
 .search-submit-btn {
-  background: var(--magenta);
+  background: linear-gradient(135deg, var(--magenta) 0%, #c80048 100%);
   color: #fff;
   border: none;
   border-radius: var(--radius-sm);
-  padding: 0 26px;
+  padding: 0 28px;
   font-weight: 700;
   font-size: 0.96rem;
   cursor: pointer;
   min-height: 52px;
-  transition: background 0.15s, transform 0.1s;
+  box-shadow: 0 6px 18px rgba(232, 17, 75, 0.28);
+  transition: transform 0.12s, box-shadow 0.15s, filter 0.15s;
 }
 
 .search-submit-btn:hover {
-  background: var(--magenta-hover);
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(232, 17, 75, 0.36);
+}
+
+/* TRUST STRIP */
+.trust-strip {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.trust-item {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  box-shadow: 0 2px 10px rgba(16, 0, 79, 0.03);
+}
+
+.trust-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #f0efff;
+  display: grid;
+  place-items: center;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.trust-item strong {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--indigo-dark);
+  margin-bottom: 2px;
+}
+
+.trust-item p {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.35;
 }
 
 /* FEATURED PROMO */
@@ -1030,6 +1102,53 @@ button, input, select, textarea {
   color: var(--text-muted);
 }
 
+/* SUPPORT BANNER */
+.support-banner {
+  margin-top: 52px;
+  background: linear-gradient(125deg, var(--indigo-dark) 0%, #3a007d 60%, #7d0063 100%);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  padding: 32px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-md);
+}
+
+.support-banner-content {
+  max-width: 620px;
+}
+
+.support-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.support-banner-content h2 {
+  font-size: 1.45rem;
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+
+.support-banner-content p {
+  font-size: 0.9rem;
+  opacity: 0.88;
+}
+
+.support-banner-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 /* FOOTER */
 .footer {
   margin-top: 64px;
@@ -1604,6 +1723,9 @@ button, input, select, textarea {
 
 /* RESPONSIVE */
 @media (max-width: 1024px) {
+  .trust-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .destinations-grid {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -1658,7 +1780,7 @@ button, input, select, textarea {
 }
 
 @media (max-width: 480px) {
-  .destinations-grid, .search-row-details, .footer-grid {
+  .trust-strip, .destinations-grid, .search-row-details, .footer-grid {
     grid-template-columns: 1fr;
   }
   .search-submit-btn {
